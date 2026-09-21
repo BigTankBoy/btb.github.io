@@ -8,12 +8,376 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c0d;
+      --bg-soft: #111214;
+      --surface: #151719;
+      --surface-2: #1a1d1f;
+      --line: #262a2c;
+      --text: #f2f3f4;
+      --muted: #b6bbc0;
+      --accent: #d8b68d;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --max-width: 980px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 480px at 50% -20%, rgba(216, 182, 141, 0.18), transparent 60%),
+        radial-gradient(700px 400px at 80% 10%, rgba(255, 255, 255, 0.05), transparent 65%),
+        linear-gradient(180deg, var(--bg), var(--bg-soft));
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      font-weight: 500;
+    }
+
+    .lang-switch {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(10, 11, 12, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(242, 243, 244, 0.6);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .lang-btn.is-active {
+      color: var(--text);
+      border-color: rgba(216, 182, 141, 0.4);
+      background: rgba(216, 182, 141, 0.14);
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 72px 24px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 52px;
+      height: 3px;
+      margin-top: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+    }
+
+    p {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 156px;
+      height: 156px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(216, 182, 141, 0.3), rgba(255, 255, 255, 0.08));
+      padding: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 20px;
+      object-fit: cover;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(242, 243, 244, 0.6);
+      font-weight: 600;
+    }
+
+    .lead {
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .icon-actions {
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: #fff;
+      background: transparent;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-link svg {
+      display: block;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      fill: currentColor;
+      pointer-events: none;
+    }
+
+    .icon-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .icon-link:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .link:hover {
+      color: var(--accent);
+      border-color: rgba(216, 182, 141, 0.7);
+    }
+
+    .block {
+      display: grid;
+      grid-template-columns: minmax(160px, 220px) 1fr;
+      gap: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .block:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .block-head p {
+      margin-top: 6px;
+    }
+
+    .block-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-item {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .item > div:last-child {
+      min-width: 0;
+    }
+
+    .item-meta {
+      font-size: 0.85rem;
+      color: rgba(242, 243, 244, 0.55);
+      font-weight: 600;
+    }
+
+    .item h3 {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+      line-height: 1.35;
+    }
+
+    .inline-tags {
+      font-size: 0.85rem;
+      color: rgba(242, 243, 244, 0.6);
+      font-weight: 600;
+    }
+
+    .bounty-item h3 {
+      line-height: 1.35;
+    }
+
+    .bounty-item .inline-tags {
+      margin-top: 4px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer {
+      text-align: center;
+      color: rgba(242, 243, 244, 0.5);
+      font-size: 0.85rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: reveal 0.8s ease forwards;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .lang-switch {
+        top: 16px;
+        right: 16px;
+      }
+
+      .block {
+        grid-template-columns: 1fr;
+      }
+
+      .item {
+        grid-template-columns: 1fr;
+      }
+
+      .item-meta {
+        margin-bottom: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .link,
+      .lang-btn,
+      .icon-link {
+        transition: none;
+      }
+
+      .icon-link:hover {
+        transform: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="lang-switch" role="group" aria-label="Language switch">
-    <button class="lang-btn is-active" type="button" data-lang="en">ENG</button>
-    <button class="lang-btn" type="button" data-lang="kr">KR</button>
+    <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">ENG</button>
+    <button class="lang-btn" type="button" data-lang="kr" aria-pressed="false">KR</button>
   </div>
 
   <main class="page">
@@ -24,10 +388,32 @@
       <p class="eyebrow" data-i18n="hero_role">Security Researcher / Web Developer</p>
       <h1 data-i18n="hero_title" data-i18n-html>Hello, I'm <span class="accent">Junho</span>.</h1>
       <p class="lead" data-i18n="hero_lead">Welcome! This is the site that introduces me!</p>
-      <div class="hero-actions">
-        <a class="link" href="https://dreamhack.io/users/33534" data-i18n="hero_link_dreamhack">Dreamhack</a>
-        <a class="link" href="https://github.com/BigTankBoy" target="_blank" rel="noreferrer" data-i18n="hero_link_github">GitHub</a>
-        <a class="link" href="https://velog.io/@btb/posts" target="_blank" rel="noreferrer" data-i18n="hero_link_blog">Blog</a>
+      <div class="hero-actions icon-actions">
+        <a class="icon-link" href="https://dreamhack.io/users/33534" target="_blank" rel="noopener noreferrer" aria-label="Dreamhack" title="Dreamhack">
+          <svg viewBox="42 30 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M137.59 61.05C114.33 37.79 80.3998 28.75 48.6398 37.35C40.0398 69.1 49.0798 103.03 72.3398 126.3L72.5198 126.48C104.32 117.86 129.15 93.03 137.77 61.23L137.59 61.05Z"/>
+            <g stroke="#000" stroke-width="2.4" stroke-linejoin="round">
+              <path d="M137.78 61.23L112.03 68.21C96.1999 72.5 79.2899 67.99 67.6899 56.4L48.6499 37.36C80.4099 28.75 114.34 37.8 137.6 61.06L137.78 61.24V61.23Z"/>
+              <path d="M137.78 61.23C129.16 93.03 104.33 117.86 72.5298 126.48L79.5698 100.48C83.8198 84.78 96.0798 72.52 111.78 68.27L137.78 61.22V61.23Z"/>
+              <path d="M79.4998 100.74L72.5198 126.49L72.3398 126.31C49.0798 103.05 40.0398 69.12 48.6398 37.36L67.6798 56.4C79.2798 68 83.7798 84.91 79.4898 100.74H79.4998Z"/>
+            </g>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://github.com/BigTankBoy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://velog.io/@btb/posts" target="_blank" rel="noopener noreferrer" aria-label="Velog" title="Velog">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M3 0C1.338 0 0 1.338 0 3v18c0 1.662 1.338 3 3 3h18c1.662 0 3-1.338 3-3V3c0-1.662-1.338-3-3-3H3Zm6.883 6.25c.63 0 1.005.3 1.125.9l1.463 8.303c.465-.615.846-1.133 1.146-1.553.465-.66.893-1.418 1.283-2.273.405-.855.608-1.62.608-2.295 0-.405-.113-.727-.338-.967-.21-.255-.608-.577-1.193-.967.6-.765 1.35-1.148 2.25-1.148.48 0 .878.143 1.193.428.33.285.494.704.494 1.26 0 .93-.39 2.093-1.17 3.488-.765 1.38-2.241 3.457-4.431 6.232l-2.227.156-1.711-9.628h-2.25V7.24c.6-.195 1.305-.406 2.115-.63.81-.24 1.358-.36 1.643-.36Z"/>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://bugcrowd.com/h/junhokang" target="_blank" rel="noopener noreferrer" aria-label="Bugcrowd" title="Bugcrowd">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M24 12L18 1.387H6L0 12l6 10.613h12zm-5.782 1.658c-.003.825-.122 1.569-.354 2.231a5.05 5.05 0 0 1-.99 1.708 4.316 4.316 0 0 1-1.503 1.093 4.69 4.69 0 0 1-1.896.385 4.158 4.158 0 0 1-1.145-.152 3.754 3.754 0 0 1-.868-.36 3.792 3.792 0 0 1-.601-.435 3.023 3.023 0 0 1-.466-.514h-.04l.02.193c.011.166.018.331.02.497v.528H7.961V7.062c0-.151-.04-.263-.114-.337-.077-.074-.19-.109-.33-.109h-.811V4.425h2.452c.473-.003.824.108 1.048.331.222.223.333.576.33 1.049v3.003c-.003.258-.01.467-.02.626l-.02.247h.04a2.898 2.898 0 0 1 .463-.507c.156-.143.354-.284.6-.426.245-.142.538-.261.876-.36.38-.1.77-.15 1.162-.148.702.003 1.334.135 1.894.395a4.118 4.118 0 0 1 1.446 1.11c.4.48.707 1.052.92 1.715.212.658.317 1.392.32 2.198m-2.803 1.406c.138-.399.206-.852.209-1.366-.003-.659-.112-1.231-.328-1.718-.216-.484-.517-.859-.902-1.125a2.347 2.347 0 0 0-1.344-.404 2.57 2.57 0 0 0-.969.186 2.372 2.372 0 0 0-.83.589 2.839 2.839 0 0 0-.579 1.015c-.141.413-.212.906-.216 1.477 0 .397.053.792.159 1.174.101.366.265.712.483 1.02.211.3.486.548.805.722.32.176.698.267 1.127.27.343.002.683-.07.997-.213a2.43 2.43 0 0 0 .824-.623c.24-.273.428-.607.564-1.004Z"/>
+          </svg>
+        </a>
       </div>
     </header>
 
@@ -246,7 +632,25 @@
       </div>
     </section>
 
-    <section class="block reveal" style="--delay: 0.3s;">
+    <section class="block reveal" id="bugbounty" aria-labelledby="bugbounty-heading" style="--delay: 0.3s;">
+      <div class="block-head">
+        <h2 id="bugbounty-heading" data-i18n="bounty_title">BugBounty</h2>
+      </div>
+      <div class="block-body">
+        <div class="list">
+          <article class="list-item bounty-item">
+            <h3>OpenAI</h3>
+            <p class="inline-tags">Hall of Fame</p>
+          </article>
+          <article class="list-item bounty-item">
+            <h3>NASA</h3>
+            <p class="inline-tags">Hall of Fame</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block reveal" style="--delay: 0.36s;">
       <div class="block-head">
         <h2 data-i18n="projects_title">Projects</h2>
         <p data-i18n="projects_sub">These are the projects I've worked on so far!</p>
@@ -295,7 +699,7 @@
       </div>
     </section>
 
-    <section class="block reveal" style="--delay: 0.36s;">
+    <section class="block reveal" style="--delay: 0.42s;">
       <div class="block-head">
         <h2 data-i18n="skills_title">Skills</h2>
         <p data-i18n="skills_sub">Core tools and daily workflow.</p>
@@ -305,7 +709,7 @@
       </div>
     </section>
 
-    <section class="block reveal" style="--delay: 0.42s;">
+    <section class="block reveal" style="--delay: 0.48s;">
       <div class="block-head">
         <h2 data-i18n="contact_title">Contact</h2>
         <p data-i18n="contact_sub">Let’s connect.</p>
@@ -403,6 +807,7 @@
           awards_2026_univs_sub: "본선 · 1등",
           awards_2026_defcon_title: "DEFCON 34",
           awards_2026_defcon_sub: "Finalist · tem.Jinddabis",
+          bounty_title: "버그바운티",
           projects_title: "프로젝트",
           projects_sub: "제가 여태까지 했던 프로젝트 들입니다!",
           proj_ransom_title: "랜섬웨어 제작",
@@ -500,6 +905,7 @@
           awards_2026_univs_sub: "Finalist · 1st Place",
           awards_2026_defcon_title: "DEFCON 34",
           awards_2026_defcon_sub: "Finalist · tem.Jinddabis",
+          bounty_title: "BugBounty",
           projects_title: "Projects",
           projects_sub: "These are the projects I've worked on so far!",
           proj_ransom_title: "Ransomware Development",
@@ -562,6 +968,7 @@
 
         document.querySelectorAll(".lang-btn").forEach((btn) => {
           btn.classList.toggle("is-active", btn.dataset.lang === normalized);
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === normalized));
         });
 
         try {
