@@ -1,306 +1,1093 @@
-:root {
-  color-scheme: dark;
-  --bg: #0b0c0d;
-  --bg-soft: #111214;
-  --surface: #151719;
-  --surface-2: #1a1d1f;
-  --line: #262a2c;
-  --text: #f2f3f4;
-  --muted: #b6bbc0;
-  --accent: #d8b68d;
-  --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-  --radius: 14px;
-  --max-width: 980px;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title">Hi, I'm Junho</title>
+  <meta name="description" content="양지를 지향하는 해커 지망생 입니다." data-i18n="meta_description" data-i18n-attr="content">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c0d;
+      --bg-soft: #111214;
+      --surface: #151719;
+      --surface-2: #1a1d1f;
+      --line: #262a2c;
+      --text: #f2f3f4;
+      --muted: #b6bbc0;
+      --accent: #d8b68d;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --max-width: 980px;
+    }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-body {
-  min-height: 100vh;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  color: var(--text);
-  background:
-    radial-gradient(900px 480px at 50% -20%, rgba(216, 182, 141, 0.18), transparent 60%),
-    radial-gradient(700px 400px at 80% 10%, rgba(255, 255, 255, 0.05), transparent 65%),
-    linear-gradient(180deg, var(--bg), var(--bg-soft));
-  line-height: 1.7;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-}
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 480px at 50% -20%, rgba(216, 182, 141, 0.18), transparent 60%),
+        radial-gradient(700px 400px at 80% 10%, rgba(255, 255, 255, 0.05), transparent 65%),
+        linear-gradient(180deg, var(--bg), var(--bg-soft));
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      font-weight: 500;
+    }
 
-.lang-switch {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  display: inline-flex;
-  gap: 6px;
-  padding: 6px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(10, 11, 12, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 10;
-}
+    .lang-switch {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(10, 11, 12, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 10;
+    }
 
-.lang-btn {
-  appearance: none;
-  border: 1px solid transparent;
-  background: transparent;
-  color: rgba(242, 243, 244, 0.6);
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
+    .lang-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(242, 243, 244, 0.6);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
 
-.lang-btn.is-active {
-  color: var(--text);
-  border-color: rgba(216, 182, 141, 0.4);
-  background: rgba(216, 182, 141, 0.14);
-}
+    .lang-btn.is-active {
+      color: var(--text);
+      border-color: rgba(216, 182, 141, 0.4);
+      background: rgba(216, 182, 141, 0.14);
+    }
 
-.lang-btn:hover {
-  color: var(--text);
-}
+    .lang-btn:hover {
+      color: var(--text);
+    }
 
-.page {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 72px 24px 96px;
-  display: flex;
-  flex-direction: column;
-  gap: 56px;
-}
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 72px 24px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
 
-h1,
-h2,
-h3 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
+    h1,
+    h2,
+    h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
 
-h1 {
-  font-size: clamp(2.4rem, 4vw, 3.4rem);
-}
+    h1 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+    }
 
-h2 {
-  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-}
+    h2 {
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    }
 
-h2::after {
-  content: "";
-  display: block;
-  width: 52px;
-  height: 3px;
-  margin-top: 10px;
-  border-radius: 999px;
-  background: var(--accent);
-}
+    h2::after {
+      content: "";
+      display: block;
+      width: 52px;
+      height: 3px;
+      margin-top: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
 
-h3 {
-  font-size: 1.05rem;
-}
+    h3 {
+      font-size: 1.05rem;
+    }
 
-p {
-  color: var(--muted);
-  font-weight: 500;
-}
+    p {
+      color: var(--muted);
+      font-weight: 500;
+    }
 
-.accent {
-  color: var(--accent);
-}
+    .accent {
+      color: var(--accent);
+    }
 
-.hero {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
 
-.avatar {
-  width: 156px;
-  height: 156px;
-  border-radius: 26px;
-  background: linear-gradient(135deg, rgba(216, 182, 141, 0.3), rgba(255, 255, 255, 0.08));
-  padding: 6px;
-  box-shadow: var(--shadow);
-}
+    .avatar {
+      width: 156px;
+      height: 156px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(216, 182, 141, 0.3), rgba(255, 255, 255, 0.08));
+      padding: 6px;
+      box-shadow: var(--shadow);
+    }
 
-.avatar img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  border-radius: 20px;
-  object-fit: cover;
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 20px;
+      object-fit: cover;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
 
-.eyebrow {
-  font-size: 0.78rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: rgba(242, 243, 244, 0.6);
-  font-weight: 600;
-}
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(242, 243, 244, 0.6);
+      font-weight: 600;
+    }
 
-.lead {
-  max-width: 620px;
-}
+    .lead {
+      max-width: 620px;
+    }
 
-.hero-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 6px;
-}
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
 
-.link {
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 600;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
+    .icon-actions {
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
 
-.link:hover {
-  color: var(--accent);
-  border-color: rgba(216, 182, 141, 0.7);
-}
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: #fff;
+      background: transparent;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
 
-.block {
-  display: grid;
-  grid-template-columns: minmax(160px, 220px) 1fr;
-  gap: 28px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
+    .icon-link svg {
+      display: block;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      fill: currentColor;
+      pointer-events: none;
+    }
 
-.block:first-of-type {
-  border-top: none;
-  padding-top: 0;
-}
+    .icon-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
 
-.block-head p {
-  margin-top: 6px;
-}
+    .icon-link:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+      background: rgba(255, 255, 255, 0.08);
+    }
 
-.block-body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-}
+    .link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
 
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+    .link:hover {
+      color: var(--accent);
+      border-color: rgba(216, 182, 141, 0.7);
+    }
 
-.list-item {
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
+    .block {
+      display: grid;
+      grid-template-columns: minmax(160px, 220px) 1fr;
+      gap: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
 
-.list-item:last-child {
-  border-bottom: none;
-}
+    .block:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
 
-.item {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 16px;
-  align-items: start;
-}
+    .block-head p {
+      margin-top: 6px;
+    }
 
-.item > div:last-child {
-  min-width: 0;
-}
+    .block-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
 
-.item-meta {
-  font-size: 0.85rem;
-  color: rgba(242, 243, 244, 0.55);
-  font-weight: 600;
-}
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-.item h3 {
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
-  overflow-wrap: anywhere;
-  word-break: keep-all;
-  line-height: 1.35;
-}
+    .list-item {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
 
-.inline-tags {
-  font-size: 0.85rem;
-  color: rgba(242, 243, 244, 0.6);
-  font-weight: 600;
-}
+    .list-item:last-child {
+      border-bottom: none;
+    }
 
-.contact-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
+    .item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
 
-.footer {
-  text-align: center;
-  color: rgba(242, 243, 244, 0.5);
-  font-size: 0.85rem;
-}
+    .item > div:last-child {
+      min-width: 0;
+    }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: reveal 0.8s ease forwards;
-  animation-delay: var(--delay, 0s);
-}
+    .item-meta {
+      font-size: 0.85rem;
+      color: rgba(242, 243, 244, 0.55);
+      font-weight: 600;
+    }
 
-@keyframes reveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+    .item h3 {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+      line-height: 1.35;
+    }
 
-@media (max-width: 860px) {
-  .lang-switch {
-    top: 16px;
-    right: 16px;
-  }
+    .inline-tags {
+      font-size: 0.85rem;
+      color: rgba(242, 243, 244, 0.6);
+      font-weight: 600;
+    }
 
-  .block {
-    grid-template-columns: 1fr;
-  }
+    .bounty-item h3 {
+      line-height: 1.35;
+    }
 
-  .item {
-    grid-template-columns: 1fr;
-  }
+    .bounty-item .inline-tags {
+      margin-top: 4px;
+    }
 
-  .item-meta {
-    margin-bottom: 2px;
-  }
-}
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
+    .footer {
+      text-align: center;
+      color: rgba(242, 243, 244, 0.5);
+      font-size: 0.85rem;
+    }
 
-  .link {
-    transition: none;
-  }
-}
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: reveal 0.8s ease forwards;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .lang-switch {
+        top: 16px;
+        right: 16px;
+      }
+
+      .block {
+        grid-template-columns: 1fr;
+      }
+
+      .item {
+        grid-template-columns: 1fr;
+      }
+
+      .item-meta {
+        margin-bottom: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .link,
+      .lang-btn,
+      .icon-link {
+        transition: none;
+      }
+
+      .icon-link:hover {
+        transform: none;
+      }
+    }
+  </style>
+  <style>
+    .visitor-counter {
+      position: absolute;
+      top: 50%;
+      right: calc(100% + 8px);
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 54px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(10, 11, 12, 0.72);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="lang-switch" role="group" aria-label="Language switch">
+    <div class="visitor-counter" id="visitor-counter" role="status" aria-live="polite" aria-atomic="true" aria-label="Total page views" title="Total page views">
+      <span aria-hidden="true">👤</span>
+      <span id="visitor-count">—</span>
+    </div>
+    <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">ENG</button>
+    <button class="lang-btn" type="button" data-lang="kr" aria-pressed="false">KR</button>
+  </div>
+
+  <main class="page">
+    <header class="hero reveal" style="--delay: 0.05s;">
+      <div class="avatar" aria-hidden="true">
+        <img src="images/puppy.png" alt="Junho profile photo" data-i18n="profile_alt" data-i18n-attr="alt">
+      </div>
+      <p class="eyebrow" data-i18n="hero_role">Security Researcher / Web Developer</p>
+      <h1 data-i18n="hero_title" data-i18n-html>Hello, I'm <span class="accent">Junho</span>.</h1>
+      <p class="lead" data-i18n="hero_lead">Welcome! This is the site that introduces me!</p>
+      <div class="hero-actions icon-actions">
+        <a class="icon-link" href="https://dreamhack.io/users/33534" target="_blank" rel="noopener noreferrer" aria-label="Dreamhack" title="Dreamhack">
+          <svg viewBox="42 30 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M137.59 61.05C114.33 37.79 80.3998 28.75 48.6398 37.35C40.0398 69.1 49.0798 103.03 72.3398 126.3L72.5198 126.48C104.32 117.86 129.15 93.03 137.77 61.23L137.59 61.05Z"/>
+            <g stroke="#000" stroke-width="2.4" stroke-linejoin="round">
+              <path d="M137.78 61.23L112.03 68.21C96.1999 72.5 79.2899 67.99 67.6899 56.4L48.6499 37.36C80.4099 28.75 114.34 37.8 137.6 61.06L137.78 61.24V61.23Z"/>
+              <path d="M137.78 61.23C129.16 93.03 104.33 117.86 72.5298 126.48L79.5698 100.48C83.8198 84.78 96.0798 72.52 111.78 68.27L137.78 61.22V61.23Z"/>
+              <path d="M79.4998 100.74L72.5198 126.49L72.3398 126.31C49.0798 103.05 40.0398 69.12 48.6398 37.36L67.6798 56.4C79.2798 68 83.7798 84.91 79.4898 100.74H79.4998Z"/>
+            </g>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://github.com/BigTankBoy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://velog.io/@btb/posts" target="_blank" rel="noopener noreferrer" aria-label="Velog" title="Velog">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M3 0C1.338 0 0 1.338 0 3v18c0 1.662 1.338 3 3 3h18c1.662 0 3-1.338 3-3V3c0-1.662-1.338-3-3-3H3Zm6.883 6.25c.63 0 1.005.3 1.125.9l1.463 8.303c.465-.615.846-1.133 1.146-1.553.465-.66.893-1.418 1.283-2.273.405-.855.608-1.62.608-2.295 0-.405-.113-.727-.338-.967-.21-.255-.608-.577-1.193-.967.6-.765 1.35-1.148 2.25-1.148.48 0 .878.143 1.193.428.33.285.494.704.494 1.26 0 .93-.39 2.093-1.17 3.488-.765 1.38-2.241 3.457-4.431 6.232l-2.227.156-1.711-9.628h-2.25V7.24c.6-.195 1.305-.406 2.115-.63.81-.24 1.358-.36 1.643-.36Z"/>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://bugcrowd.com/h/junhokang" target="_blank" rel="noopener noreferrer" aria-label="Bugcrowd" title="Bugcrowd">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M24 12L18 1.387H6L0 12l6 10.613h12zm-5.782 1.658c-.003.825-.122 1.569-.354 2.231a5.05 5.05 0 0 1-.99 1.708 4.316 4.316 0 0 1-1.503 1.093 4.69 4.69 0 0 1-1.896.385 4.158 4.158 0 0 1-1.145-.152 3.754 3.754 0 0 1-.868-.36 3.792 3.792 0 0 1-.601-.435 3.023 3.023 0 0 1-.466-.514h-.04l.02.193c.011.166.018.331.02.497v.528H7.961V7.062c0-.151-.04-.263-.114-.337-.077-.074-.19-.109-.33-.109h-.811V4.425h2.452c.473-.003.824.108 1.048.331.222.223.333.576.33 1.049v3.003c-.003.258-.01.467-.02.626l-.02.247h.04a2.898 2.898 0 0 1 .463-.507c.156-.143.354-.284.6-.426.245-.142.538-.261.876-.36.38-.1.77-.15 1.162-.148.702.003 1.334.135 1.894.395a4.118 4.118 0 0 1 1.446 1.11c.4.48.707 1.052.92 1.715.212.658.317 1.392.32 2.198m-2.803 1.406c.138-.399.206-.852.209-1.366-.003-.659-.112-1.231-.328-1.718-.216-.484-.517-.859-.902-1.125a2.347 2.347 0 0 0-1.344-.404 2.57 2.57 0 0 0-.969.186 2.372 2.372 0 0 0-.83.589 2.839 2.839 0 0 0-.579 1.015c-.141.413-.212.906-.216 1.477 0 .397.053.792.159 1.174.101.366.265.712.483 1.02.211.3.486.548.805.722.32.176.698.267 1.127.27.343.002.683-.07.997-.213a2.43 2.43 0 0 0 .824-.623c.24-.273.428-.607.564-1.004Z"/>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/junho-kang-721a35401/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <section class="block reveal" style="--delay: 0.12s;">
+      <div class="block-head">
+        <h2 data-i18n="intro_title">Introduce</h2>
+        <p data-i18n="intro_sub">I love animals!</p>
+      </div>
+      <div class="block-body">
+        <p data-i18n="intro_body" data-i18n-html>
+          Hello! I'm Kang Jun-ho from Yeungnam University College. I majored in white hat hacking. Originally,
+          I was interested in reverse engineering, but these days I am studying web hacking technology in depth!
+        </p>
+      </div>
+    </section>
+
+    <section class="block reveal" style="--delay: 0.18s;">
+      <div class="block-head">
+        <h2 data-i18n="exp_title">Experience</h2>
+        <p data-i18n="exp_sub">On-campus and external activities.</p>
+      </div>
+      <div class="block-body">
+        <div class="list">
+          <article class="list-item item">
+            <div class="item-meta">2023.07 - 2023.11</div>
+            <div>
+              <h3 data-i18n="exp_hyundai_title">Hyundae AutoEver Whithacker training</h3>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2023 - 2026</div>
+            <div>
+              <h3 data-i18n="exp_smcsecu_title">SMC-SECU 10th</h3>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta" data-i18n="exp_gopro_date">2024.03 - Present</div>
+            <div>
+              <h3 data-i18n="exp_gopro_title">GoPro Programming club</h3>
+              <p class="inline-tags" data-i18n="exp_gopro_sub">WEB Development, C/C++, Python Development club (SMC)</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2024.03 - 2024.09</div>
+            <div>
+              <h3 data-i18n="exp_kitri_title">KITRI Whitehat School 2nd</h3>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2024.01 - 2024.12</div>
+            <div>
+              <h3 data-i18n="exp_univs_title">UniVsThreats CTF team</h3>
+              <p class="inline-tags" data-i18n="exp_univs_sub">CTF, Whitehat hacking team (KR)</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta" data-i18n="exp_rubiya_date">2025 - Present</div>
+            <div>
+              <h3 data-i18n="exp_rubiya_title">RubiyaLab CTF team</h3>
+              <p class="inline-tags" data-i18n="exp_rubiya_sub">CTF, Whitehat hacking team, study</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025.06 - 2025.08</div>
+            <div>
+              <h3 data-i18n="exp_hackquest_title">HackQuest - KAIST</h3>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta" data-i18n="exp_uni_date">2026.03 - Present</div>
+            <div>
+              <h3 data-i18n="exp_uni_title">Yeungnam University College</h3>
+              <p class="inline-tags" data-i18n="exp_uni_sub">Cyber Security Division</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block reveal" style="--delay: 0.24s;">
+      <div class="block-head">
+        <h2 data-i18n="awards_title">Awards</h2>
+      </div>
+      <div class="block-body">
+        <div class="list">
+          <article class="list-item item">
+            <div class="item-meta">2023</div>
+            <div>
+              <h3 data-i18n="awards_2023_title">Hyundae AutoEver CTF</h3>
+              <p class="inline-tags" data-i18n="awards_2023_sub">Winner</p>
+            </div>
+          </article>
+
+          <article class="list-item item">
+            <div class="item-meta">2024</div>
+            <div>
+              <h3 data-i18n="awards_2024_jbu_title">JBU-Univ CTF</h3>
+              <p class="inline-tags" data-i18n="awards_2024_jbu_sub">Excellence Award</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2024</div>
+            <div>
+              <h3 data-i18n="awards_2024_lg_title">LG U+ CTF</h3>
+              <p class="inline-tags" data-i18n="awards_2024_lg_sub">Special Award</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2024</div>
+            <div>
+              <h3 data-i18n="awards_2024_smc_title">SMC (In-School) CTF</h3>
+              <p class="inline-tags" data-i18n="awards_2024_smc_sub">Excellence Award</p>
+            </div>
+          </article>
+
+          <article class="list-item item">
+            <div class="item-meta">2025</div>
+            <div>
+              <h3 data-i18n="awards_2025_ajou_title">Ajou University COSS CTF</h3>
+              <p class="inline-tags" data-i18n="awards_2025_ajou_sub">3rd Excellence Award</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025</div>
+            <div>
+              <h3 data-i18n="awards_2025_ksp_title">Korea Southern Power Yeongnam Regional Cybersecurity Competition</h3>
+              <p class="inline-tags" data-i18n="awards_2025_ksp_sub">Excellence Award</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025</div>
+            <div>
+              <h3 data-i18n="awards_2025_cg_title">Cyber Guardians CTF</h3>
+              <p class="inline-tags" data-i18n="awards_2025_cg_sub">Excellence Award</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025</div>
+            <div>
+              <h3 data-i18n="awards_2025_smc_title">SMC (In-School) CTF</h3>
+              <p class="inline-tags" data-i18n="awards_2025_smc_sub">Silver Award</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025</div>
+            <div>
+              <h3 data-i18n="awards_2025_whitehat_title">Whitehat Contest 2025</h3>
+              <p class="inline-tags" data-i18n="awards_2025_whitehat_sub">Finalist</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025</div>
+            <div>
+              <h3 data-i18n="awards_2025_cce_title">CCE 2025</h3>
+              <p class="inline-tags" data-i18n="awards_2025_cce_sub">Finalist</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025</div>
+            <div>
+              <h3 data-i18n="awards_2025_lg_final_title">LG U+ CTF</h3>
+              <p class="inline-tags" data-i18n="awards_2025_lg_final_sub">Finalist</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025</div>
+            <div>
+              <h3 data-i18n="awards_2025_holy_title">HolyShild (Catholic Univ)</h3>
+              <p class="inline-tags" data-i18n="awards_2025_holy_sub">Finalist</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025</div>
+            <div>
+              <h3 data-i18n="awards_2025_hackquest_title">HackQuest (KAIST)</h3>
+              <p class="inline-tags" data-i18n="awards_2025_hackquest_sub">Finalist</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025</div>
+            <div>
+              <h3 data-i18n="awards_2025_cykor_title">CyKor CTF (Korea Univ)</h3>
+              <p class="inline-tags" data-i18n="awards_2025_cykor_sub">6th</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025.12</div>
+            <div>
+              <h3 data-i18n="awards_2025_asis_title">ASIS CTF</h3>
+              <p class="inline-tags" data-i18n="awards_2025_asis_sub">3rd team.RubiyaLab</p>
+            </div>
+          </article>
+
+          <article class="list-item item">
+            <div class="item-meta">2026</div>
+            <div>
+              <h3 data-i18n="awards_2026_hacktheon_title">Hacktheon 2026</h3>
+              <p class="inline-tags" data-i18n="awards_2026_hacktheon_sub">Finalist</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2026</div>
+            <div>
+              <h3 data-i18n="awards_2026_univs_title">UniVsThreats CTF</h3>
+              <p class="inline-tags" data-i18n="awards_2026_univs_sub">Finalist · 1st Place</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2026</div>
+            <div>
+              <h3 data-i18n="awards_2026_defcon_title">DEFCON 34</h3>
+              <p class="inline-tags" data-i18n="awards_2026_defcon_sub">Finalist · tem.Jinddabis</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block reveal" id="bugbounty" aria-labelledby="bugbounty-heading" style="--delay: 0.3s;">
+      <div class="block-head">
+        <h2 id="bugbounty-heading" data-i18n="bounty_title">BugBounty</h2>
+      </div>
+      <div class="block-body">
+        <div class="list">
+          <article class="list-item bounty-item">
+            <h3>OpenAI</h3>
+            <p class="inline-tags">Hall of Fame</p>
+          </article>
+          <article class="list-item bounty-item">
+            <h3>NASA</h3>
+            <p class="inline-tags">Hall of Fame</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block reveal" style="--delay: 0.36s;">
+      <div class="block-head">
+        <h2 data-i18n="projects_title">Projects</h2>
+        <p data-i18n="projects_sub">These are the projects I've worked on so far!</p>
+      </div>
+      <div class="block-body">
+        <div class="list">
+          <article class="list-item item">
+            <div class="item-meta">2023.06 - 08</div>
+            <div>
+              <h3 data-i18n="proj_ransom_title">Ransomware Development</h3>
+              <p data-i18n="proj_ransom_desc">Built a simple ransomware sample that moves into startup on execution and repeatedly reboots the computer.</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta" data-i18n="proj_gopro_date">2023 - Present</div>
+            <div>
+              <h3 data-i18n="proj_gopro_title">GoPro Judgement Site</h3>
+              <p data-i18n="proj_gopro_desc">Built a programming problem-solving and learning site for SMC GoPro. It is now in production and mainly used by Se-Myung Computer High School students.</p>
+              <p class="inline-tags" data-i18n="proj_gopro_status">(Currently not in service)</p>
+              <a class="link" href="https://smc-gopro.net/" target="_blank" rel="noreferrer">smc-gopro.net</a>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2024.04 - 07</div>
+            <div>
+              <h3 data-i18n="proj_windows_title">Windows Software Vulnerability Analysis</h3>
+              <p data-i18n="proj_windows_desc">A project at KITRI Whitehat School, where I analyzed and exploited vulnerabilities in ALSee and MuseScore.</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta">2025.03 - 2025.05</div>
+            <div>
+              <h3 data-i18n="proj_wildfire_title">wildfire-AI-CCTV Development</h3>
+              <p data-i18n="proj_wildfire_desc">AI CCTV Camera Based on YOLO</p>
+            </div>
+          </article>
+          <article class="list-item item">
+            <div class="item-meta" data-i18n="proj_bug_date">2025.12 - Present</div>
+            <div>
+              <h3 data-i18n="proj_bug_title">WEB Vulnerability Search &amp; Bug Bounty</h3>
+              <p data-i18n="proj_bug_members">Members: BTB, Rootsquare, ElleuchX1</p>
+              <p data-i18n="proj_bug_desc">The goal is to find zero-day vulnerabilities in web services and earn CVEs and bounties. This project is currently in progress.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block reveal" style="--delay: 0.42s;">
+      <div class="block-head">
+        <h2 data-i18n="skills_title">Skills</h2>
+        <p data-i18n="skills_sub">Core tools and daily workflow.</p>
+      </div>
+      <div class="block-body">
+        <p class="inline-tags" data-i18n="skills_list">Python · C/C++ · Linux · Burp Suite · Ghidra · IDA · HTML/CSS · JavaScript · React · Assembly</p>
+      </div>
+    </section>
+
+    <section class="block reveal" style="--delay: 0.48s;">
+      <div class="block-head">
+        <h2 data-i18n="contact_title">Contact</h2>
+        <p data-i18n="contact_sub">Let’s connect.</p>
+      </div>
+      <div class="block-body contact-list">
+        <div>
+          <h3 data-i18n="contact_email_label">Email</h3>
+          <a class="link" href="mailto:sk01041926924@gmail.com">sk01041926924@gmail.com</a>
+        </div>
+        <div>
+          <h3 data-i18n="contact_discord_label">Discord</h3>
+          <a target="_blank" rel="noreferrer">btb4772</a>
+        </div>
+        <div>
+          <h3 data-i18n="contact_github_label">GitHub</h3>
+          <a class="link" href="https://github.com/BigTankBoy" target="_blank" rel="noreferrer">github.com/BigTankBoy</a>
+        </div>
+        <div>
+          <h3 data-i18n="contact_blog_label">Blog</h3>
+          <a class="link" href="https://velog.io/@btb/posts" target="_blank" rel="noreferrer">velog.io/@btb/posts</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const translations = {
+        kr: {
+          title: "강준호 포트폴리오",
+          meta_description: "차콜 톤의 포트폴리오. 프로필, 경험, 수상, 프로젝트를 정돈된 흐름으로 소개합니다.",
+          profile_alt: "준호 프로필 사진",
+          hero_role: "보안 리서처 / 웹 개발자",
+          hero_title: "안녕하세요, 저는 <span class=\"accent\">Junho</span>입니다.",
+          hero_lead: "환영합니다! 저를 소개하는 사이트입니다!",
+          hero_link_dreamhack: "Dreamhack",
+          hero_link_github: "GitHub",
+          hero_link_blog: "블로그",
+          intro_title: "소개",
+          intro_sub: "저는 동물을 사랑해요!",
+          intro_body:
+            "안녕하세요! 영남이공대학교에 재학 중인 강준호입니다. 화이트햇 해킹을 전공하고 있어요. 원래는 리버스 엔지니어링에 관심이 있었지만, " +
+            "요즘은 웹 해킹을 깊게 공부하고 있습니다!",
+          exp_title: "경험",
+          exp_sub: "교내 외 주요 활동",
+          exp_uni_date: "2026.03 - 현재",
+          exp_rubiya_date: "2025 - 현재",
+          exp_gopro_date: "2024.03 - 현재",
+          exp_uni_title: "Yeungnam University College",
+          exp_uni_sub: "Cyber Security Division",
+          exp_rubiya_title: "RubiyaLab CTF 팀",
+          exp_rubiya_sub: "CTF, 화이트햇 해킹 팀, 스터디",
+          exp_hackquest_title: "HackQuest - KAIST",
+          exp_gopro_title: "GoPro 프로그래밍 동아리",
+          exp_gopro_sub: "WEB 개발, C/C++, Python 개발 동아리 (SMC)",
+          exp_univs_title: "UniVsThreats CTF 팀",
+          exp_univs_sub: "CTF, 화이트햇 해킹 팀 (KR)",
+          exp_kitri_title: "KITRI Whitehat School 2기",
+          exp_hyundai_title: "Hyundae AutoEver Whithacker training",
+          exp_smcsecu_title: "SMC-SECU 10기",
+          awards_title: "수상",
+          awards_2023_title: "Hyundae AutoEver CTF",
+          awards_2023_sub: "입상",
+          awards_2024_jbu_title: "JBU-Univ CTF",
+          awards_2024_jbu_sub: "우수상",
+          awards_2024_lg_title: "LG U+ CTF",
+          awards_2024_lg_sub: "특별상",
+          awards_2024_smc_title: "세명컴퓨터고등학교 교내 CTF",
+          awards_2024_smc_sub: "우수상",
+          awards_2025_ajou_title: "아주대학교 COSS CTF",
+          awards_2025_ajou_sub: "3rd 우수상",
+          awards_2025_ksp_title: "한국남부발전소 영남권 사이버보안대회",
+          awards_2025_ksp_sub: "우수상",
+          awards_2025_cg_title: "사이버가디언즈 CTF",
+          awards_2025_cg_sub: "우수상",
+          awards_2025_smc_title: "세명컴퓨터고등학교 교내 CTF",
+          awards_2025_smc_sub: "은상",
+          awards_2025_whitehat_title: "Whitehat Contest 2025",
+          awards_2025_whitehat_sub: "파이널리스트",
+          awards_2025_cce_title: "CCE 2025",
+          awards_2025_cce_sub: "파이널리스트",
+          awards_2025_lg_final_title: "LG U+ CTF",
+          awards_2025_lg_final_sub: "파이널리스트",
+          awards_2025_holy_title: "HolyShield (Catholic Univ)",
+          awards_2025_holy_sub: "파이널리스트",
+          awards_2025_hackquest_title: "HackQuest (KAIST)",
+          awards_2025_hackquest_sub: "파이널리스트",
+          awards_2025_cykor_title: "CyKor CTF (Korea Univ)",
+          awards_2025_cykor_sub: "6th",
+          awards_2025_asis_title: "ASIS CTF",
+          awards_2025_asis_sub: "3rd team.RubiyaLab",
+          awards_2026_hacktheon_title: "핵테온 2026",
+          awards_2026_hacktheon_sub: "우수상",
+          awards_2026_univs_title: "UniVsThreats CTF",
+          awards_2026_univs_sub: "본선 · 1등",
+          awards_2026_defcon_title: "DEFCON 34",
+          awards_2026_defcon_sub: "Finalist · tem.Jinddabis",
+          bounty_title: "버그바운티",
+          projects_title: "프로젝트",
+          projects_sub: "제가 여태까지 했던 프로젝트 들입니다!",
+          proj_ransom_title: "랜섬웨어 제작",
+          proj_ransom_desc: "exe를 실행 시 시작 프로그램에 옮겨져 무한으로 컴퓨터를 재부팅 하는 간단한 랜섬웨어를 만들었습니다",
+          proj_windows_title: "윈도우 소프트웨어 취약점 분석",
+          proj_windows_desc: "KITRI Whitehat School에서 진행 한 프로젝트이며 알씨와 Muse score 프로그램의 취약점을 분석하고 exploit 했었습니다",
+          proj_gopro_title: "GoPro 저지먼트 사이트 제작",
+          proj_gopro_date: "2023 - 현재",
+          proj_gopro_desc:
+            "세명컴퓨터고등학교 GoPro에서 진행했던 프로젝트이며 프로그래밍 문제 풀이 및 학습 사이트를 개발해 현재는 상용화를 하여 세명컴퓨터고등학교생들이 주로 이용하고 있습니다",
+          proj_gopro_status: "(현재 서비스 진행중이지 않음)",
+          proj_bug_title: "WEB Vulnerability Search & Bug Bounty",
+          proj_bug_date: "2025.12 - 현재",
+          proj_bug_members: "멤버: BTB, Rootsquare, ElleuchX1",
+          proj_bug_desc: "웹 서비스의 제로 데이를 찾아 CVE와 포상금을 얻는게 최종목표인 프로젝트에요! 현재 진행 중입니다.",
+          proj_wildfire_title: "wildfire-AI-CCTV 개발",
+          proj_wildfire_desc: "YOLO 기반 AI CCTV 카메라",
+          skills_title: "기술 스택",
+          skills_sub: "주요 도구와 워크플로우.",
+          skills_list: "Python · C/C++ · Linux · Burp Suite · Ghidra · IDA · HTML/CSS · JavaScript · React · Assembly",
+          contact_title: "연락처",
+          contact_sub: "편하게 연락 주세요.",
+          contact_email_label: "이메일",
+          contact_discord_label: "디스코드",
+          contact_github_label: "GitHub",
+          contact_blog_label: "블로그",
+          footer_text: ""
+        },
+        en: {
+          title: "Junho Portfolio",
+          meta_description: "A charcoal-toned portfolio with a centered profile, clean sections, and a calm Apple-like finish.",
+          profile_alt: "Junho profile photo",
+          hero_role: "Security Researcher / Web Developer",
+          hero_title: "Hello, I'm <span class=\"accent\">Junho</span>.",
+          hero_lead: "Welcome! This is the site that introduces me!",
+          hero_link_dreamhack: "Dreamhack",
+          hero_link_github: "GitHub",
+          hero_link_blog: "Blog",
+          intro_title: "Introduce",
+          intro_sub: "I love animals!",
+          intro_body:
+            "Hello! I'm Kang Jun-ho from Yeungnam University College. I majored in white hat hacking. Originally, " +
+            "I was interested in reverse engineering, but these days I am studying web hacking technology in depth!",
+          exp_title: "Experience",
+          exp_sub: "On-campus and external activities.",
+          exp_uni_date: "2026.03 - Present",
+          exp_rubiya_date: "2025 - Present",
+          exp_gopro_date: "2024.03 - Present",
+          exp_uni_title: "Yeungnam University College",
+          exp_uni_sub: "Cyber Security Division",
+          exp_rubiya_title: "RubiyaLab CTF team",
+          exp_rubiya_sub: "CTF, Whitehat hacking team, study",
+          exp_hackquest_title: "HackQuest - KAIST",
+          exp_gopro_title: "GoPro Programming club",
+          exp_gopro_sub: "WEB Development, C/C++, Python Development club (SMC)",
+          exp_univs_title: "UniVsThreats CTF team",
+          exp_univs_sub: "CTF, Whitehat hacking team (KR)",
+          exp_kitri_title: "KITRI Whitehat School 2nd",
+          exp_hyundai_title: "Hyundae AutoEver Whithacker training",
+          exp_smcsecu_title: "SMC-SECU 10th",
+          awards_title: "Awards",
+          awards_2023_title: "Hyundae AutoEver CTF",
+          awards_2023_sub: "Winner",
+          awards_2024_jbu_title: "JBU-Univ CTF",
+          awards_2024_jbu_sub: "Excellence Award",
+          awards_2024_lg_title: "LG U+ CTF",
+          awards_2024_lg_sub: "Special Award",
+          awards_2024_smc_title: "SMC (In-School) CTF",
+          awards_2024_smc_sub: "Excellence Award",
+          awards_2025_ajou_title: "Ajou University COSS CTF",
+          awards_2025_ajou_sub: "3rd Excellence Award",
+          awards_2025_ksp_title: "Korea Southern Power Yeongnam Regional Cybersecurity Competition",
+          awards_2025_ksp_sub: "Excellence Award",
+          awards_2025_cg_title: "Cyber Guardians CTF",
+          awards_2025_cg_sub: "Excellence Award",
+          awards_2025_smc_title: "SMC (In-School) CTF",
+          awards_2025_smc_sub: "Silver Award",
+          awards_2025_whitehat_title: "Whitehat Contest 2025",
+          awards_2025_whitehat_sub: "Finalist",
+          awards_2025_cce_title: "CCE 2025",
+          awards_2025_cce_sub: "Finalist",
+          awards_2025_lg_final_title: "LG U+ CTF",
+          awards_2025_lg_final_sub: "Finalist",
+          awards_2025_holy_title: "HolyShield (Catholic Univ)",
+          awards_2025_holy_sub: "Finalist",
+          awards_2025_hackquest_title: "HackQuest (KAIST)",
+          awards_2025_hackquest_sub: "Finalist",
+          awards_2025_cykor_title: "CyKor CTF (Korea Univ)",
+          awards_2025_cykor_sub: "6th",
+          awards_2025_asis_title: "ASIS CTF",
+          awards_2025_asis_sub: "3rd team.RubiyaLab",
+          awards_2026_hacktheon_title: "Hacktheon 2026",
+          awards_2026_hacktheon_sub: "Excellence Award",
+          awards_2026_univs_title: "UniVsThreats CTF",
+          awards_2026_univs_sub: "Finalist · 1st Place",
+          awards_2026_defcon_title: "DEFCON 34",
+          awards_2026_defcon_sub: "Finalist · tem.Jinddabis",
+          bounty_title: "BugBounty",
+          projects_title: "Projects",
+          projects_sub: "These are the projects I've worked on so far!",
+          proj_ransom_title: "Ransomware Development",
+          proj_ransom_desc:
+            "Built a simple ransomware sample that moves into startup on execution and repeatedly reboots the computer.",
+          proj_windows_title: "Windows Software Vulnerability Analysis",
+          proj_windows_desc:
+            "A project at KITRI Whitehat School, where I analyzed and exploited vulnerabilities in ALSee and MuseScore.",
+          proj_gopro_title: "GoPro Judgement Site",
+          proj_gopro_date: "2023 - Present",
+          proj_gopro_desc:
+            "Built a programming problem-solving and learning site for SMC GoPro. It is now in production and mainly used by Se-Myung Computer High School students.",
+          proj_gopro_status: "(Currently not in service)",
+          proj_bug_title: "WEB Vulnerability Search & Bug Bounty",
+          proj_bug_date: "2025.12 - Present",
+          proj_bug_members: "Members: BTB, Rootsquare, ElleuchX1",
+          proj_bug_desc:
+            "The goal is to find zero-day vulnerabilities in web services and earn CVEs and bounties. This project is currently in progress.",
+          proj_wildfire_title: "wildfire-AI-CCTV Development",
+          proj_wildfire_desc: "AI CCTV Camera Based on YOLO",
+          skills_title: "Skills",
+          skills_sub: "Core tools and daily workflow.",
+          skills_list: "Python · C/C++ · Linux · Burp Suite · Ghidra · IDA · HTML/CSS · JavaScript · React · Assembly",
+          contact_title: "Contact",
+          contact_sub: "Let’s connect.",
+          contact_email_label: "Email",
+          contact_discord_label: "Discord",
+          contact_github_label: "GitHub",
+          contact_blog_label: "Blog",
+          footer_text: ""
+        }
+      };
+
+      const DEFAULT_LANG = "en";
+
+      const applyLang = (lang) => {
+        const normalized = lang === "kr" ? "kr" : "en";
+        const dict = translations[normalized] || translations.en;
+
+        document.documentElement.lang = normalized === "en" ? "en" : "ko";
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          const value = dict[key];
+          if (value === undefined) return;
+
+          if (el.hasAttribute("data-i18n-html")) {
+            el.innerHTML = value;
+            return;
+          }
+
+          const attr = el.getAttribute("data-i18n-attr");
+          if (attr) {
+            el.setAttribute(attr, value);
+            return;
+          }
+
+          el.textContent = value;
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.lang === normalized);
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === normalized));
+        });
+
+        try {
+          localStorage.setItem("site_lang", normalized);
+        } catch (e) {}
+      };
+
+      const init = () => {
+        let lang = DEFAULT_LANG;
+        try {
+          lang = localStorage.getItem("site_lang") || DEFAULT_LANG;
+        } catch (e) {}
+        applyLang(lang);
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            applyLang(btn.dataset.lang);
+          });
+        });
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      const counter = document.getElementById("visitor-counter");
+      const output = document.getElementById("visitor-count");
+      const pageUrl = new URL(window.location.href);
+
+      if (!counter || !output || !["https:", "http:"].includes(pageUrl.protocol)) return;
+
+      pageUrl.search = "";
+      pageUrl.hash = "";
+      pageUrl.pathname = pageUrl.pathname.replace(/\/index\.html?$/i, "/");
+
+      const endpoint = new URL("https://hitscounter.dev/api/hit");
+      endpoint.searchParams.set("url", pageUrl.href);
+      endpoint.searchParams.set("output", "json");
+      endpoint.searchParams.set("tz", "Asia/Seoul");
+
+      const updateCount = async () => {
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 8000);
+
+        try {
+          const response = await fetch(endpoint.href, {
+            cache: "no-store",
+            credentials: "omit",
+            referrerPolicy: "no-referrer",
+            signal: controller.signal
+          });
+
+          if (!response.ok) throw new Error("Counter unavailable");
+
+          const data = await response.json();
+          const rawTotal = data.total_hits;
+
+          if (typeof rawTotal !== "number" && typeof rawTotal !== "string") {
+            throw new Error("Invalid counter response");
+          }
+
+          const total = Number(rawTotal);
+
+          if (!Number.isSafeInteger(total) || total < 1) {
+            throw new Error("Invalid counter response");
+          }
+
+          const formatted = total.toLocaleString("en-US");
+          output.textContent = formatted;
+          counter.setAttribute("aria-label", `Total page views: ${formatted}`);
+          counter.title = `Total page views: ${formatted}`;
+        } catch {
+          output.textContent = "—";
+          counter.setAttribute("aria-label", "Page view count unavailable");
+          counter.title = "Page view count unavailable";
+        } finally {
+          window.clearTimeout(timeout);
+        }
+      };
+
+      updateCount();
+    })();
+  </script>
+</body>
+</html>
